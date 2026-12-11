@@ -1,7 +1,7 @@
 // Garden Gnome Software - Skin
 // Pano2VR 8.0.10/22806
 // Filename: 01.ggsk
-// Generated 2026-12-11T20:33:51Z
+// Generated 2026-12-11T21:02:05Z
 
 function pano2vrSkin(player,base) {
 	player.addVariable('vis_sounds_splashscreen', 2, false, { ignoreInState: 1  });
@@ -8145,7 +8145,7 @@ function pano2vrSkin(player,base) {
 		hs ='';
 		hs+='border : 3px solid #000000;';
 		hs+='height : 241px;';
-		hs+='left : 31px;';
+		hs+='left : 32px;';
 		hs+='overflow : hidden;';
 		hs+='position : absolute;';
 		hs+='top : 23px;';
@@ -8327,12 +8327,12 @@ function pano2vrSkin(player,base) {
 		el.ggType='timer';
 		el.userData=el;
 		hs ='';
-		hs+='height : 60px;';
-		hs+='left : 92px;';
+		hs+='height : 10px;';
+		hs+='left : -872px;';
 		hs+='position : absolute;';
-		hs+='top : 294px;';
+		hs+='top : 361px;';
 		hs+='visibility : inherit;';
-		hs+='width : 152px;';
+		hs+='width : 11px;';
 		hs+='pointer-events:none;';
 		el.setAttribute('style',hs);
 		el.style.transformOrigin='50% 50%';
@@ -8815,16 +8815,14 @@ pano.on("modelloaded", () => { pano.setVariableValue("model_loading", false); })
 		me._map_1.ggClearMapMarkers=function() {
 			me._map_1.ggLastActivMarker = null;
 			var id,marker;
-			var markers=me._map_1.ggMarkerArray;
+			var markers=me._map_1.ggGoogleMarkerArray;
 			for (id in markers) {
 				if (markers.hasOwnProperty(id)) {
 					marker=markers[id];
 					marker.removeFrom(me._map_1.ggMap);
 				}
 			}
-			me._map_1.ggMarkerArray=[];
-			me._map_1.ggMarkerInstances=[];
-			me._map_1.ggLastActivMarker = null;
+			me._map_1.ggGoogleMarkerArray=[];
 		}
 		me._map_1.ggCenterNode=function(nodeId) {
 			if (!me._map_1.ggMap) return;
@@ -8874,38 +8872,6 @@ pano.on("modelloaded", () => { pano.setVariableValue("model_loading", false); })
 		}
 		me._map_1.ggInitMapMarkers=function(updateMapBounds) {
 			if (!me._map_1.ggMap) return;
-			L.SkinMarkerLayer = L.Layer.extend({
-				initialize: function(div, pos) {
-					div.style.left = -25 + 'px';
-					div.style.top = -50 + 'px';
-					this._div = document.createElement('div');
-					this._div.appendChild(div);
-					this._pos = pos;
-				},
-				onAdd: function(map) {
-					this.options.pane = 'markerPane';
-					var pane = map.getPane(this.options.pane);
-					pane.appendChild(this._div);
-					this._update();
-					map.on('zoomstart', this._zoomStart, this);
-					map.on('zoomend', this._zoomEnd, this);
-					map.on('zoomend viewreset', this._update, this);
-				},
-				onRemove : function(map) {
-					L.DomUtil.remove(this._div);
-					map.off('zoomend viewreset', this._update, this);
-				},
-				_zoomStart: function() {
-						this._div.style.visibility = 'hidden';
-				},
-				_zoomEnd: function() {
-						this._div.style.visibility = 'inherit';
-				},
-				_update : function() {
-					var point = this._map.latLngToLayerPoint(this._pos);
-					L.DomUtil.setPosition(this._div, point);
-				}
-			});
 			me._map_1.ggClearMapMarkers();
 			var ids=player.getNodeIds();
 			me._map_1.ggFilteredIds = [];
@@ -8934,13 +8900,16 @@ pano.on("modelloaded", () => { pano.setVariableValue("model_loading", false); })
 				}
 				if ((gps.length>=2) && ((gps[0]!=0) || (gps[1]!=0))) {
 					markerLocation = L.latLng(gps[0], gps[1]);
-					var markerParent = new Object();
-					markerParent.ggElementNodeId=function() { return id };
-					var div=new SkinElement_locicon_Class(me, markerParent);
-					marker=new L.SkinMarkerLayer(div._locicon,markerLocation);
+					var mapIcon = L.icon({iconUrl: basePath + 'images/_ggMapPin.png', iconRetinaUrl: basePath + 'images/_ggMapPin.png', iconSize : [40, 40], iconAnchor: [20, 40]});
+					marker = L.marker(markerLocation, {title: player.getNodeTitle(id), icon: mapIcon});
+					marker.ggId=id;
+					marker.on('click', function() {
+						player.openNext('{' + this.ggId + '}');
+						activeNodeLatLng=me.position;
+						lastFov=-1; // force radar update
+					});
 					marker.addTo(me._map_1.ggMap);
-					me._map_1.ggMarkerArray[id]=marker;
-					me._map_1.ggMarkerInstances.push(div);
+					me._map_1.ggGoogleMarkerArray[id] = marker;
 					me._map_1.ggMarkerBounds.extend(markerLocation);
 				}
 			}
@@ -9807,62 +9776,6 @@ pano.on("modelloaded", () => { pano.setVariableValue("model_loading", false); })
 		player.addListener('vrchanged', function(event) {
 			me._vr.logicBlock_visible();
 		});
-	};
-	function SkinElement_locicon_Class(parentScope,ggParent) {
-		var me=this;
-		var flag=false;
-		me.parentScope=parentScope;
-		me.ggParent=ggParent;
-		var nodeId=ggParent.ggElementNodeId();
-		me.ggNodeId=nodeId;
-		me.ggUserdata=skin.player.getNodeUserdata(nodeId);
-		me.ggUserdata.nodeid=nodeId;
-		me.elementMouseDown={};
-		me.elementMouseOver={};
-		
-		me.findElements=function(id,regex) {
-			return skin.findElements(id,regex);
-		}
-		
-		el=me._locicon=document.createElement('div');
-		els=me._locicon__img=document.createElement('img');
-		els.className='ggskin ggskin_image';
-		hs=basePath + 'images/locicon.png';
-		els.setAttribute('src',hs);
-		els.ggNormalSrc=hs;
-		hs ='';
-		hs += 'position: absolute;top: 0px;left: 0px;width: 100%;height: 100%;-webkit-user-drag:none;pointer-events:none;;';
-		els.setAttribute('style', hs);
-		els.className='ggskin ggskin_image';
-		els['ondragstart']=function() { return false; };
-		player.checkLoaded.push(els);
-		el.appendChild(els);
-		el.ggSubElement = els;
-		el.ggId="LocIcon";
-		el.ggDx=-269;
-		el.ggParameter={ rx:0,ry:0,a:0,sx:1,sy:1,def:'' };
-		el.ggVisible=true;
-		el.className="ggskin ggskin_image ";
-		el.ggType='image';
-		el.userData=el;
-		hs ='';
-		hs+='bottom : 195px;';
-		hs+='height : 50px;';
-		hs+='left : calc(50% - ((50px + 0px) / 2) - 269px);';
-		hs+='position : absolute;';
-		hs+='visibility : inherit;';
-		hs+='width : 50px;';
-		hs+='pointer-events:auto;';
-		el.setAttribute('style',hs);
-		el.style.transformOrigin='50% 50%';
-		me._locicon.ggIsActive=function() {
-			return player.getCurrentNode()==this.ggElementNodeId();
-		}
-		el.ggElementNodeId=function() {
-			return me.ggNodeId;
-		}
-		me._locicon.ggUpdatePosition=function (useTransition) {
-		}
 	};
 	function SkinCloner_thumbs_phone_node_cloner_Class(nodeId, parentScope, ggParent, parameter) {
 		var me=this;
