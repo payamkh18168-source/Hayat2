@@ -1,7 +1,7 @@
 // Garden Gnome Software - Skin
 // Pano2VR 8.0.10/22806
 // Filename: 01.ggsk
-// Generated 2026-12-11T21:52:55Z
+// Generated 2026-12-11T22:11:44Z
 
 function pano2vrSkin(player,base) {
 	player.addVariable('vis_sounds_splashscreen', 2, false, { ignoreInState: 1  });
@@ -8366,11 +8366,10 @@ function pano2vrSkin(player,base) {
 				}
 			}
 		}
-		me._timer_1.ggDeactivate=function () {
-			me._text_1.ggVisible = !me._text_1.ggVisible;
-			var flag=me._text_1.ggVisible;
+		me._timer_1.ggActivate=function () {
 			me._text_1.style.transition='none';
-			me._text_1.style.visibility=((flag)&&(Number(me._text_1.style.opacity)>0||!me._text_1.style.opacity))?'inherit':'hidden';
+			me._text_1.style.visibility='hidden';
+			me._text_1.ggVisible=false;
 		}
 		me._timer_1.ggCurrentLogicStateVisible = -1;
 		me._timer_1.ggUpdateConditionTimer=function () {
@@ -18322,11 +18321,10 @@ this.__div.style.top = vs.height / 2 + "px";
 		if (me._timer_1.ggLastIsActive!=me._timer_1.ggIsActive()) {
 			me._timer_1.ggLastIsActive=me._timer_1.ggIsActive();
 			if (me._timer_1.ggLastIsActive) {
-			} else {
-				me._text_1.ggVisible = !me._text_1.ggVisible;
-				var flag=me._text_1.ggVisible;
 				me._text_1.style.transition='none';
-				me._text_1.style.visibility=((flag)&&(Number(me._text_1.style.opacity)>0||!me._text_1.style.opacity))?'inherit':'hidden';
+				me._text_1.style.visibility='hidden';
+				me._text_1.ggVisible=false;
+			} else {
 			}
 		}
 		for (const id in hotspotTemplates) {
