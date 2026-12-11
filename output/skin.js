@@ -1,7 +1,7 @@
 // Garden Gnome Software - Skin
 // Pano2VR 8.0.10/22806
 // Filename: 01.ggsk
-// Generated 2026-12-11T21:34:39Z
+// Generated 2026-12-11T21:52:55Z
 
 function pano2vrSkin(player,base) {
 	player.addVariable('vis_sounds_splashscreen', 2, false, { ignoreInState: 1  });
@@ -8166,6 +8166,61 @@ function pano2vrSkin(player,base) {
 			}
 		}
 		me.divSkin.appendChild(me._map_1);
+		el=me._text_1=document.createElement('div');
+		els=me._text_1__text=document.createElement('div');
+		el.className='ggskin ggskin_textdiv';
+		el.ggTextDiv=els;
+		el.ggId="Text 1";
+		el.ggParameter={ rx:0,ry:0,a:0,sx:1,sy:1,def:'' };
+		el.ggVisible=false;
+		el.className="ggskin ggskin_text ";
+		el.ggType='text';
+		el.userData=el;
+		hs ='';
+		hs+='background : #ffffff;';
+		hs+='border : 1px solid #000000;';
+		hs+='color : #000000;';
+		hs+='height : 462px;';
+		hs+='left : 447px;';
+		hs+='position : absolute;';
+		hs+='top : 24px;';
+		hs+='visibility : hidden;';
+		hs+='width : 532px;';
+		hs+='pointer-events:auto;';
+		el.setAttribute('style',hs);
+		el.style.transformOrigin='50% 50%';
+		hs='';
+		hs+='box-sizing: border-box;';
+		hs+='width: 100%;';
+		hs+='height: 100%;';
+		hs+='font-size: 20px;';
+		hs+='font-weight: bold;';
+		hs+='text-align: center;';
+		hs+='white-space: pre-line;';
+		hs+='padding: 0px;';
+		hs+='overflow: hidden;';
+		hs+='overflow-y: auto;';
+		els.setAttribute('style',hs);
+		me._text_1.ggUpdateText=function() {
+			var params = [];
+			var hs = player._("\u0631\u0627\u0647\u0646\u0645\u0627\u06cc \u0646\u0645\u0648\u0646\u0647 \u062a\u0648\u0631 \u0645\u062c\u0627\u0632\u06cc \u062d\u06cc\u0627\u0637 \u062e\u0627\u0646\u0647 :\n\n\u0628\u0627 \u06a9\u0644\u06cc\u06a9 \u0628\u0631\u0648\u06cc \u0647\u0631 \u0645\u06a9\u0627\u0646 \u0628\u0647 \u0622\u0646 \u0645\u06a9\u0627\u0646 \u0647\u062f\u0627\u06cc\u062a \u0645\u06cc\u0634\u0648\u06cc\u062f.\n\n\u0628\u0631\u0627\u06cc \u0686\u0631\u062e\u0634 \u062a\u0635\u0627\u0648\u06cc\u0631 360 \u062f\u0631\u062c\u0647 \u0628\u0647 \u0632\u0648\u0627\u06cc\u0627\u06cc \u0645\u0648\u0631\u062f \u0646\u0638\u0631 \u0628\u06a9\u0634\u06cc\u062f \u06cc\u0627 \u062f\u0631\u06af \u06a9\u0646\u06cc\u062f.\n\n\u0628\u0631\u0627\u06cc \u0628\u0632\u0631\u06af\u200c\u0646\u0645\u0627\u06cc\u06cc \u0648 \u06a9\u0648\u0686\u06a9\u200c\u0646\u0645\u0627\u06cc\u06cc \u062a\u0635\u0627\u0648\u06cc\u0631 \u0648 \u0646\u0642\u0634\u0647  \u0627\u0632 \u0627\u0633\u06a9\u0631\u0648\u0644 \u0645\u0627\u0648\u0633\n\u062f\u0631 \u06a9\u0627\u0645\u067e\u06cc\u0648\u062a\u0631 \u06cc\u0627 \u062f\u0648 \u0627\u0646\u06af\u0634\u062a \u062f\u0631 \u062a\u0644\u0641\u0646 \u0647\u0627\u06cc \u0647\u0648\u0634\u0645\u0646\u062f \u0627\u0633\u062a\u0641\u0627\u062f\u0647 \u06a9\u0646\u06cc\u062f.\n\n\u0645\u06cc\u062a\u0648\u0627\u0646\u06cc\u062f \u0627\u0632 \u0631\u0627\u062f\u0627\u0631 \u0642\u0631\u0645\u0632 \u0631\u0648\u06cc \u0646\u0642\u0634\u0647 \u0628\u0631\u0627\u06cc \u062c\u0647\u062a \u06cc\u0627\u0628\u06cc \u0628\u0647\u062a\u0631 \u06a9\u0645\u06a9 \u0628\u06af\u06cc\u0631\u06cc\u062f.\n\n\u062a\u0645\u0627\u0645 \u062d\u0642\u0648\u0642 \u0627\u06cc\u0646 \u0627\u062b\u0631 \u0628\u0631\u0639\u0647\u062f\u0647 \u0633\u0627\u0632\u0646\u062f\u0647 \u0622\u0646 (\u067e\u06cc\u0627\u0645 \u062e\u0637\u06cc\u0628) \u0645\u06cc \u0628\u0627\u0634\u062f\n\n09111294089 - Payamkhatib68@\n\n\u0632\u0645\u0633\u062a\u0627\u0646 1405\n\n", params);
+			if (hs!=this.ggText) {
+				this.ggText=hs;
+				this.ggTextDiv.innerHTML=hs;
+				if (this.ggUpdatePosition) this.ggUpdatePosition();
+			}
+		}
+		me._text_1.ggUpdateText();
+		el.appendChild(els);
+		me._text_1.ggIsActive=function() {
+			return false;
+		}
+		el.ggElementNodeId=function() {
+			return player.getCurrentNode();
+		}
+		me._text_1.ggUpdatePosition=function (useTransition) {
+		}
+		me.divSkin.appendChild(me._text_1);
 		el=me._button_2=document.createElement('div');
 		els=me._button_2__img=document.createElement('img');
 		els.className='ggskin ggskin_button';
@@ -8187,11 +8242,11 @@ function pano2vrSkin(player,base) {
 		el.ggType='button';
 		el.userData=el;
 		hs ='';
-		hs+='bottom : 250px;';
+		hs+='bottom : 283px;';
 		hs+='cursor : pointer;';
 		hs+='height : 60px;';
 		hs+='position : absolute;';
-		hs+='right : 32px;';
+		hs+='right : 33px;';
 		hs+='visibility : inherit;';
 		hs+='width : 60px;';
 		hs+='pointer-events:auto;';
@@ -8261,61 +8316,6 @@ function pano2vrSkin(player,base) {
 		me._image_2.ggUpdatePosition=function (useTransition) {
 		}
 		me.divSkin.appendChild(me._image_2);
-		el=me._text_1=document.createElement('div');
-		els=me._text_1__text=document.createElement('div');
-		el.className='ggskin ggskin_textdiv';
-		el.ggTextDiv=els;
-		el.ggId="Text 1";
-		el.ggParameter={ rx:0,ry:0,a:0,sx:1,sy:1,def:'' };
-		el.ggVisible=false;
-		el.className="ggskin ggskin_text ";
-		el.ggType='text';
-		el.userData=el;
-		hs ='';
-		hs+='background : #ffffff;';
-		hs+='border : 1px solid #000000;';
-		hs+='color : #000000;';
-		hs+='height : 462px;';
-		hs+='left : 447px;';
-		hs+='position : absolute;';
-		hs+='top : 24px;';
-		hs+='visibility : hidden;';
-		hs+='width : 532px;';
-		hs+='pointer-events:auto;';
-		el.setAttribute('style',hs);
-		el.style.transformOrigin='50% 50%';
-		hs='';
-		hs+='box-sizing: border-box;';
-		hs+='width: 100%;';
-		hs+='height: 100%;';
-		hs+='font-size: 20px;';
-		hs+='font-weight: bold;';
-		hs+='text-align: center;';
-		hs+='white-space: pre-line;';
-		hs+='padding: 0px;';
-		hs+='overflow: hidden;';
-		hs+='overflow-y: auto;';
-		els.setAttribute('style',hs);
-		me._text_1.ggUpdateText=function() {
-			var params = [];
-			var hs = player._("\u0631\u0627\u0647\u0646\u0645\u0627\u06cc \u0646\u0645\u0648\u0646\u0647 \u062a\u0648\u0631 \u0645\u062c\u0627\u0632\u06cc \u062d\u06cc\u0627\u0637 \u062e\u0627\u0646\u0647 :\n\n\u0628\u0627 \u06a9\u0644\u06cc\u06a9 \u0628\u0631\u0648\u06cc \u0647\u0631 \u0645\u06a9\u0627\u0646 \u0628\u0647 \u0622\u0646 \u0645\u06a9\u0627\u0646 \u0647\u062f\u0627\u06cc\u062a \u0645\u06cc\u0634\u0648\u06cc\u062f.\n\n\u0628\u0631\u0627\u06cc \u0686\u0631\u062e\u0634 \u062a\u0635\u0627\u0648\u06cc\u0631 360 \u062f\u0631\u062c\u0647 \u0628\u0647 \u0632\u0648\u0627\u06cc\u0627\u06cc \u0645\u0648\u0631\u062f \u0646\u0638\u0631 \u0628\u06a9\u0634\u06cc\u062f \u06cc\u0627 \u062f\u0631\u06af \u06a9\u0646\u06cc\u062f.\n\n\u0628\u0631\u0627\u06cc \u0628\u0632\u0631\u06af\u200c\u0646\u0645\u0627\u06cc\u06cc \u0648 \u06a9\u0648\u0686\u06a9\u200c\u0646\u0645\u0627\u06cc\u06cc \u062a\u0635\u0627\u0648\u06cc\u0631 \u0648 \u0646\u0642\u0634\u0647  \u0627\u0632 \u0627\u0633\u06a9\u0631\u0648\u0644 \u0645\u0627\u0648\u0633\n\u062f\u0631 \u06a9\u0627\u0645\u067e\u06cc\u0648\u062a\u0631 \u06cc\u0627 \u062f\u0648 \u0627\u0646\u06af\u0634\u062a \u062f\u0631 \u062a\u0644\u0641\u0646 \u0647\u0627\u06cc \u0647\u0648\u0634\u0645\u0646\u062f \u0627\u0633\u062a\u0641\u0627\u062f\u0647 \u06a9\u0646\u06cc\u062f.\n\n\u0645\u06cc\u062a\u0648\u0627\u0646\u06cc\u062f \u0627\u0632 \u0631\u0627\u062f\u0627\u0631 \u0642\u0631\u0645\u0632 \u0631\u0648\u06cc \u0646\u0642\u0634\u0647 \u0628\u0631\u0627\u06cc \u062c\u0647\u062a \u06cc\u0627\u0628\u06cc \u0628\u0647\u062a\u0631 \u06a9\u0645\u06a9 \u0628\u06af\u06cc\u0631\u06cc\u062f.\n\n\u062a\u0645\u0627\u0645 \u062d\u0642\u0648\u0642 \u0627\u06cc\u0646 \u0627\u062b\u0631 \u0628\u0631\u0639\u0647\u062f\u0647 \u0633\u0627\u0632\u0646\u062f\u0647 \u0622\u0646 (\u067e\u06cc\u0627\u0645 \u062e\u0637\u06cc\u0628) \u0645\u06cc \u0628\u0627\u0634\u062f\n\n09111294089 - Payamkhatib68@\n\n\u0632\u0645\u0633\u062a\u0627\u0646 1405\n\n", params);
-			if (hs!=this.ggText) {
-				this.ggText=hs;
-				this.ggTextDiv.innerHTML=hs;
-				if (this.ggUpdatePosition) this.ggUpdatePosition();
-			}
-		}
-		me._text_1.ggUpdateText();
-		el.appendChild(els);
-		me._text_1.ggIsActive=function() {
-			return false;
-		}
-		el.ggElementNodeId=function() {
-			return player.getCurrentNode();
-		}
-		me._text_1.ggUpdatePosition=function (useTransition) {
-		}
-		me.divSkin.appendChild(me._text_1);
 		el=me._timer_1=document.createElement('div');
 		el.ggTimestamp=skin.ggCurrentTime;
 		el.ggLastIsActive=true;
@@ -8367,9 +8367,10 @@ function pano2vrSkin(player,base) {
 			}
 		}
 		me._timer_1.ggDeactivate=function () {
+			me._text_1.ggVisible = !me._text_1.ggVisible;
+			var flag=me._text_1.ggVisible;
 			me._text_1.style.transition='none';
-			me._text_1.style.visibility='hidden';
-			me._text_1.ggVisible=false;
+			me._text_1.style.visibility=((flag)&&(Number(me._text_1.style.opacity)>0||!me._text_1.style.opacity))?'inherit':'hidden';
 		}
 		me._timer_1.ggCurrentLogicStateVisible = -1;
 		me._timer_1.ggUpdateConditionTimer=function () {
@@ -8399,11 +8400,11 @@ function pano2vrSkin(player,base) {
 		el.ggType='button';
 		el.userData=el;
 		hs ='';
-		hs+='bottom : 218px;';
+		hs+='bottom : 241px;';
 		hs+='cursor : pointer;';
 		hs+='height : 33px;';
 		hs+='position : absolute;';
-		hs+='right : 32px;';
+		hs+='right : 31px;';
 		hs+='visibility : inherit;';
 		hs+='width : 60px;';
 		hs+='pointer-events:auto;';
@@ -18322,9 +18323,10 @@ this.__div.style.top = vs.height / 2 + "px";
 			me._timer_1.ggLastIsActive=me._timer_1.ggIsActive();
 			if (me._timer_1.ggLastIsActive) {
 			} else {
+				me._text_1.ggVisible = !me._text_1.ggVisible;
+				var flag=me._text_1.ggVisible;
 				me._text_1.style.transition='none';
-				me._text_1.style.visibility='hidden';
-				me._text_1.ggVisible=false;
+				me._text_1.style.visibility=((flag)&&(Number(me._text_1.style.opacity)>0||!me._text_1.style.opacity))?'inherit':'hidden';
 			}
 		}
 		for (const id in hotspotTemplates) {
