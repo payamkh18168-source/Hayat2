@@ -1,7 +1,7 @@
 // Garden Gnome Software - Skin
 // Pano2VR 8.0.10/22806
 // Filename: 01.ggsk
-// Generated 2026-12-11T20:21:32Z
+// Generated 2026-12-11T20:33:51Z
 
 function pano2vrSkin(player,base) {
 	player.addVariable('vis_sounds_splashscreen', 2, false, { ignoreInState: 1  });
@@ -8148,7 +8148,7 @@ function pano2vrSkin(player,base) {
 		hs+='left : 31px;';
 		hs+='overflow : hidden;';
 		hs+='position : absolute;';
-		hs+='top : 24px;';
+		hs+='top : 23px;';
 		hs+='visibility : inherit;';
 		hs+='width : 401px;';
 		hs+='pointer-events:auto;';
@@ -9838,7 +9838,7 @@ pano.on("modelloaded", () => { pano.setVariableValue("model_loading", false); })
 		player.checkLoaded.push(els);
 		el.appendChild(els);
 		el.ggSubElement = els;
-		el.ggId="Loc-Icon";
+		el.ggId="LocIcon";
 		el.ggDx=-269;
 		el.ggParameter={ rx:0,ry:0,a:0,sx:1,sy:1,def:'' };
 		el.ggVisible=true;
