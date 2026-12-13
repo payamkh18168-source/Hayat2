@@ -1,7 +1,7 @@
 // Garden Gnome Software - Skin
 // Pano2VR 8.0.10/22806
 // Filename: 01.ggsk
-// Generated 2026-12-13T20:31:01Z
+// Generated 2026-12-13T21:14:07Z
 
 function pano2vrSkin(player,base) {
 	player.addVariable('vis_sounds_splashscreen', 2, false, { ignoreInState: 1  });
@@ -8269,6 +8269,7 @@ function pano2vrSkin(player,base) {
 					me._map_1.ggInitMapMarkers(true);
 				}
 			} else {
+				if (me._map_1.ggClearMap) me._map_1.ggClearMap();
 			}
 			me._map_1.style.transition='none';
 			me._map_1.style.visibility=((flag)&&(Number(me._map_1.style.opacity)>0||!me._map_1.style.opacity))?'inherit':'hidden';
@@ -8427,16 +8428,16 @@ function pano2vrSkin(player,base) {
 		me.divSkin.appendChild(me._button_1);
 		el=me._hide_template=document.createElement('div');
 		el.ggId="hide_template";
-		el.ggDx=-217;
+		el.ggDx=-223;
 		el.ggParameter={ rx:0,ry:0,a:0,sx:1,sy:1,def:'' };
 		el.ggVisible=false;
 		el.className="ggskin ggskin_container ";
 		el.ggType='container';
 		el.userData=el;
 		hs ='';
-		hs+='bottom : 174px;';
+		hs+='bottom : 228px;';
 		hs+='height : 45px;';
-		hs+='left : calc(50% - ((187px + 0px) / 2) - 217px);';
+		hs+='left : calc(50% - ((187px + 0px) / 2) - 223px);';
 		hs+='overflow : hidden;';
 		hs+='position : absolute;';
 		hs+='visibility : hidden;';
@@ -8457,17 +8458,16 @@ function pano2vrSkin(player,base) {
 		el.ggMarkerInstances = [];
 		nodeMarker.push(el);
 		el.ggId="markertemplate";
-		el.ggDx=-29;
+		el.ggDx=-34;
 		el.ggParameter={ rx:0,ry:0,a:0,sx:1,sy:1,def:'' };
 		el.ggVisible=true;
 		el.className="ggskin ggskin_mark ";
 		el.ggType='mark';
 		el.userData=el;
 		hs ='';
-		hs+='bottom : 45px;';
-		hs+='cursor : pointer;';
+		hs+='bottom : 44px;';
 		hs+='height : 0px;';
-		hs+='left : calc(50% - ((0px + 0px) / 2) - 29px);';
+		hs+='left : calc(50% - ((0px + 0px) / 2) - 34px);';
 		hs+='position : absolute;';
 		hs+='visibility : inherit;';
 		hs+='width : 0px;';
@@ -10033,7 +10033,7 @@ pano.on("modelloaded", () => { pano.setVariableValue("model_loading", false); })
 		el=me._marker_active=document.createElement('div');
 		els=me._marker_active__img=document.createElement('img');
 		els.className='ggskin ggskin_svg';
-		hs='data:image/svg+xml;base64,PHN2ZyBmaWxsPSJub25lIiBzdHJva2U9IiNFNTM5MzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KIDxwYXRoIGQ9Ik0yMCAxMGMwIDUtOCAxMi04IDEyUzQgMTUgNCAxMGE4IDggMCAxIDEgMTYgMFoiLz4KIDxjaXJjbGUgY3g9IjEyIiBjeT0iMTAiIHI9IjIuOCIvPgo8L3N2Zz4K';
+		hs='data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iZmVhdGhlciBmZWF0aGVyLWV5ZSIgZmlsbD0ibm9uZSIgaGVpZ2h0PSIyNCIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogPHBhdGggZD0iTTEgMTJzNC04IDExLTggMTEgOCAxMSA4LTQgOC0xMSA4LTExLTgtMTEtOHoiLz4KIDxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiLz4KPC9zdmc+Cg==';
 		me._marker_active__img.setAttribute('src',hs);
 		hs ='';
 		hs += 'position: absolute;top: 0px;left: 0px;width: 100%;height: 100%;-webkit-user-drag:none;pointer-events:none;;';
@@ -10041,22 +10041,6 @@ pano.on("modelloaded", () => { pano.setVariableValue("model_loading", false); })
 		els['ondragstart']=function() { return false; };
 		el.appendChild(els);
 		el.ggSubElement = els;
-		elo=me._marker_active__imgo=document.createElement('img');
-		elo.className='ggskin ggskin_svg';
-		hs='data:image/svg+xml;base64,PHN2ZyBmaWxsPSJub25lIiBzdHJva2U9IiNFNTM5MzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KIDxwYXRoIGQ9Ik0yMCAxMGMwIDUtOCAxMi04IDEyUzQgMTUgNCAxMGE4IDggMCAxIDEgMTYgMFoiLz4KIDxjaXJjbGUgY3g9IjEyIiBjeT0iMTAiIHI9IjIuOCIvPgo8L3N2Zz4K';
-		me._marker_active__imgo.setAttribute('src',hs);
-		elo.setAttribute('style','position: absolute;top: 0px;left: 0px;width: 100%;height: 100%;-webkit-user-drag:none;visibility:hidden;pointer-events:none;;');
-		elo['ondragstart']=function() { return false; };
-		el.appendChild(elo);
-		el.ggSubElementOver = elo;
-		ela=me._marker_active__imga=document.createElement('img');
-		ela.className='ggskin ggskin_svg';
-		hs='data:image/svg+xml;base64,PHN2ZyBmaWxsPSJub25lIiBzdHJva2U9IiNFNTM5MzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KIDxwYXRoIGQ9Ik0yMCAxMGMwIDUtOCAxMi04IDEyUzQgMTUgNCAxMGE4IDggMCAxIDEgMTYgMFoiLz4KIDxjaXJjbGUgY3g9IjEyIiBjeT0iMTAiIHI9IjIuOCIvPgo8L3N2Zz4K';
-		me._marker_active__imga.setAttribute('src',hs);
-		ela.setAttribute('style','position: absolute;top: 0px;left: 0px;width: 100%;height: 100%;-webkit-user-drag:none;visibility:hidden;pointer-events:none;;');
-		ela['ondragstart']=function() { return false; };
-		el.appendChild(ela);
-		el.ggSubElementActive = ela;
 		el.ggId="marker_active";
 		el.ggDx=27;
 		el.ggParameter={ rx:0,ry:0,a:0,sx:1,sy:1,def:'' };
@@ -10080,32 +10064,8 @@ pano.on("modelloaded", () => { pano.setVariableValue("model_loading", false); })
 		el.ggElementNodeId=function() {
 			return me.ggNodeId;
 		}
-		me._marker_active.onmouseenter=function (e) {
-			me._marker_active__img.style.visibility='hidden';
-			me._marker_active__imgo.style.visibility='inherit';
-			me.elementMouseOver['marker_active']=true;
-		}
-		me._marker_active.onmousedown=function (e) {
-			me._marker_active__imga.style.visibility='inherit';
-			me._marker_active__imgo.style.visibility='hidden';
-		}
-		me._marker_active.onmouseup=function (e) {
-			me._marker_active__imga.style.visibility='hidden';
-			if (skin.player.getHasTouch()) {
-				me._marker_active__img.style.visibility='inherit';
-			} else {
-				me._marker_active__imgo.style.visibility='inherit';
-			}
-		}
-		me._marker_active.onmouseleave=function (e) {
-			me._marker_active__img.style.visibility='inherit';
-			me._marker_active__imgo.style.visibility='hidden';
-			me._marker_active__imga.style.visibility='hidden';
-			me.elementMouseOver['marker_active']=false;
-		}
 		me._marker_active.ggUpdatePosition=function (useTransition) {
 		}
-		me.elementMouseOver['marker_active']=false;
 	player.addListener('timer', function() { var hs='';
 if (me._marker_active.ggParameter) {
 	hs+=parameterToTransform(me._marker_active.ggParameter) + ' ';
@@ -10132,7 +10092,7 @@ me._marker_active.style.transform=hs; });
 		el=me._marker_normal=document.createElement('div');
 		els=me._marker_normal__img=document.createElement('img');
 		els.className='ggskin ggskin_svg';
-		hs='data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiA8cGF0aCBkPSJNMzIgNThTMTAgMzcgMTAgMjVhMjIgMjIgMCAxIDEgNDQgMEM1NCAzNyAzMiA1OCAzMiA1OFoiIGZpbGw9IiNFNTM5MzUiLz4KIDxjaXJjbGUgY3g9IjMyIiBjeT0iMjUiIGZpbGw9IiNGRkZGRkYiIHI9IjgiLz4KPC9zdmc+Cg==';
+		hs='data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iZmVhdGhlciBmZWF0aGVyLWV5ZSIgZmlsbD0ibm9uZSIgaGVpZ2h0PSIyNCIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogPHBhdGggZD0iTTEgMTJzNC04IDExLTggMTEgOCAxMSA4LTQgOC0xMSA4LTExLTgtMTEtOHoiLz4KIDxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiLz4KPC9zdmc+Cg==';
 		me._marker_normal__img.setAttribute('src',hs);
 		hs ='';
 		hs += 'position: absolute;top: 0px;left: 0px;width: 100%;height: 100%;-webkit-user-drag:none;pointer-events:none;;';
@@ -10140,22 +10100,6 @@ me._marker_active.style.transform=hs; });
 		els['ondragstart']=function() { return false; };
 		el.appendChild(els);
 		el.ggSubElement = els;
-		elo=me._marker_normal__imgo=document.createElement('img');
-		elo.className='ggskin ggskin_svg';
-		hs='data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiA8cGF0aCBkPSJNMzIgNThTMTAgMzcgMTAgMjVhMjIgMjIgMCAxIDEgNDQgMEM1NCAzNyAzMiA1OCAzMiA1OFoiIGZpbGw9IiNFNTM5MzUiLz4KIDxjaXJjbGUgY3g9IjMyIiBjeT0iMjUiIGZpbGw9IiNGRkZGRkYiIHI9IjgiLz4KPC9zdmc+Cg==';
-		me._marker_normal__imgo.setAttribute('src',hs);
-		elo.setAttribute('style','position: absolute;top: 0px;left: 0px;width: 100%;height: 100%;-webkit-user-drag:none;visibility:hidden;pointer-events:none;;');
-		elo['ondragstart']=function() { return false; };
-		el.appendChild(elo);
-		el.ggSubElementOver = elo;
-		ela=me._marker_normal__imga=document.createElement('img');
-		ela.className='ggskin ggskin_svg';
-		hs='data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiA8cGF0aCBkPSJNMzIgNThTMTAgMzcgMTAgMjVhMjIgMjIgMCAxIDEgNDQgMEM1NCAzNyAzMiA1OCAzMiA1OFoiIGZpbGw9IiNFNTM5MzUiLz4KIDxjaXJjbGUgY3g9IjMyIiBjeT0iMjUiIGZpbGw9IiNGRkZGRkYiIHI9IjgiLz4KPC9zdmc+Cg==';
-		me._marker_normal__imga.setAttribute('src',hs);
-		ela.setAttribute('style','position: absolute;top: 0px;left: 0px;width: 100%;height: 100%;-webkit-user-drag:none;visibility:hidden;pointer-events:none;;');
-		ela['ondragstart']=function() { return false; };
-		el.appendChild(ela);
-		el.ggSubElementActive = ela;
 		el.ggId="marker_normal";
 		el.ggDx=62;
 		el.ggParameter={ rx:0,ry:0,a:0,sx:1,sy:1,def:'' };
@@ -10179,32 +10123,8 @@ me._marker_active.style.transform=hs; });
 		el.ggElementNodeId=function() {
 			return me.ggNodeId;
 		}
-		me._marker_normal.onmouseenter=function (e) {
-			me._marker_normal__img.style.visibility='hidden';
-			me._marker_normal__imgo.style.visibility='inherit';
-			me.elementMouseOver['marker_normal']=true;
-		}
-		me._marker_normal.onmousedown=function (e) {
-			me._marker_normal__imga.style.visibility='inherit';
-			me._marker_normal__imgo.style.visibility='hidden';
-		}
-		me._marker_normal.onmouseup=function (e) {
-			me._marker_normal__imga.style.visibility='hidden';
-			if (skin.player.getHasTouch()) {
-				me._marker_normal__img.style.visibility='inherit';
-			} else {
-				me._marker_normal__imgo.style.visibility='inherit';
-			}
-		}
-		me._marker_normal.onmouseleave=function (e) {
-			me._marker_normal__img.style.visibility='inherit';
-			me._marker_normal__imgo.style.visibility='hidden';
-			me._marker_normal__imga.style.visibility='hidden';
-			me.elementMouseOver['marker_normal']=false;
-		}
 		me._marker_normal.ggUpdatePosition=function (useTransition) {
 		}
-		me.elementMouseOver['marker_normal']=false;
 	};
 	function SkinCloner_thumbs_phone_node_cloner_Class(nodeId, parentScope, ggParent, parameter) {
 		var me=this;
@@ -12908,349 +12828,6 @@ me._marker_active.style.transform=hs; });
 			};
 			me.__div = me._ht_info;
 	};
-	function SkinHotspotClass_ht_node_01__3d(parentScope,hotspot) {
-		var me=this;
-		var flag=false;
-		var hs='';
-		me.parentScope=parentScope;
-		me.hotspot=hotspot;
-		var nodeId=String(hotspot.url);
-		nodeId=(nodeId.charAt(0)=='{')?nodeId.substr(1, nodeId.length - 2):''; // }
-		me.ggUserdata=skin.player.getNodeUserdata(nodeId);
-		me.ggUserdata.nodeId=nodeId;
-		me.ggNodeId=nodeId;
-		me.elementMouseDown={};
-		me.elementMouseOver={};
-		me.findElements=function(id,regex) {
-			return skin.findElements(id,regex);
-		}
-		el = new THREE.Group();
-		el.userData.setOpacityInternal = function(v) {
-			me._ht_node_01.visible = (v>0 && me._ht_node_01.userData.visible);
-		}
-		el.userData.width = 0;
-		el.userData.height = 0;
-		el.name = 'ht_node_01';
-		el.userData.x = -2.67;
-		el.userData.y = -0.95;
-		el.translateZ(0.120);
-		el.userData.zIndex = -10000;
-		el.userData.zIndexCurrent = -10000;
-		el.userData.z = 0.120;
-		el.rotateZ(0.00);
-		el.userData.angle = 0.00;
-		el.userData.mouseOverTouchMode = 'clicky';
-		el.userData.hanchor = 0;
-		el.userData.vanchor = 0;
-		el.renderOrder = 4;
-		el.userData.renderOrder = 4;
-		el.userData.isVisible = function() {
-			let vis = me._ht_node_01.visible
-			let parentEl = me._ht_node_01.parent;
-			while (vis && parentEl) {
-				if (!parentEl.visible) {
-					vis = false;
-					break;
-				}
-				parentEl = parentEl.parent;
-			}
-			return vis;
-		}
-		el.userData.setOpacity = function(v) {
-			me._ht_node_01.userData.opacity = v;
-			v = v * me._ht_node_01.userData.parentOpacity;
-			if (me._ht_node_01.userData.setOpacityInternal) me._ht_node_01.userData.setOpacityInternal(v);
-			for (let i = 0; i < me._ht_node_01.children.length; i++) {
-				let child = me._ht_node_01.children[i];
-				if (child.userData.setParentOpacity) {
-					child.userData.setParentOpacity(v);
-				}
-			};
-		}
-		el.userData.setParentOpacity = function(v) {
-			me._ht_node_01.userData.parentOpacity = v;
-			v = v * me._ht_node_01.userData.opacity
-			if (me._ht_node_01.userData.setOpacityInternal) me._ht_node_01.userData.setOpacityInternal(v);
-			for (let i = 0; i < me._ht_node_01.children.length; i++) {
-				let child = me._ht_node_01.children[i];
-				if (child.userData.setParentOpacity) {
-					child.userData.setParentOpacity(v);
-				}
-			};
-		}
-		el.visible = true;
-		el.userData.permeable = false;
-		el.userData.visible = true;
-		el.userData.opacity = 1.00;
-		el.userData.parentOpacity = 1.0;
-		el.userData.transitions = [];
-		me._ht_node_01 = el;
-		el.userData.ggId="ht_node_01";
-		me._ht_node_01.userData.ggIsActive=function() {
-			return player.getCurrentNode()==this.ggElementNodeId();
-		}
-		el.userData.ggElementNodeId=function() {
-			if (me.hotspot.url!='' && me.hotspot.url.charAt(0)=='{') { // }
-				return me.hotspot.url.substr(1, me.hotspot.url.length - 2);
-			} else {
-				if ((this.parentNode) && (this.parentNode.userData.ggElementNodeId)) {
-					return this.parentNode.userData.ggElementNodeId();
-				} else {
-					return player.getCurrentNode();
-				}
-			}
-		}
-		me._ht_node_01.userData.onclick=function (e) {
-			player.openNext(player._(me.hotspot.url),player._(me.hotspot.target));
-			player.triggerEvent('hsproxyclick', {'id': me.hotspot.id, 'url': me.hotspot.url});
-		}
-		me._ht_node_01.userData.hasOwnClickAction = true;
-		me._ht_node_01.userData.ondblclick=function (e) {
-			player.triggerEvent('hsproxydblclick', {'id': me.hotspot.id, 'url': me.hotspot.url});
-		}
-		me._ht_node_01.userData.onmouseenter=function (e) {
-			player.setActiveHotspot(me.hotspot);
-			me.elementMouseOver['ht_node_01']=true;
-			player.triggerEvent('hsproxyover', {'id': me.hotspot.id, 'url': me.hotspot.url});
-		}
-		me._ht_node_01.userData.onmouseleave=function (e) {
-			me.elementMouseOver['ht_node_01']=false;
-			player.triggerEvent('hsproxyout', {'id': me.hotspot.id, 'url': me.hotspot.url});
-			player.setActiveHotspot(null);
-		}
-		me._ht_node_01.userData.ggUpdatePosition=function (useTransition) {
-		}
-		el = new THREE.Mesh();
-		el.translateX(2.67);
-		el.translateY(0.95);
-		el.scale.set(1.00, 1.00, 1.0);
-		el.userData.width = 50;
-		el.userData.height = 50;
-		el.userData.scale = {x: 1.00, y: 1.00, z: 1.0};
-		el.userData.curScaleOffX = 0;
-		el.userData.curScaleOffY = 0;
-		el.userData.borderRadius = {};
-		el.userData.borderRadiusInnerShape = {};
-		el.userData.borderRadius.topLeft = el.userData.borderRadiusInnerShape.topLeft = 0;
-		el.userData.borderRadius.topRight = el.userData.borderRadiusInnerShape.topRight = 0;
-		el.userData.borderRadius.bottomRight = el.userData.borderRadiusInnerShape.bottomRight = 0;
-		el.userData.borderRadius.bottomLeft = el.userData.borderRadiusInnerShape.bottomLeft = 0;
-		el.name = 'Image 1';
-		el.userData.x = 2.67;
-		el.userData.y = 0.95;
-		el.translateZ(0.030);
-		el.userData.zIndex = -10000;
-		el.userData.zIndexCurrent = -10000;
-		el.userData.z = 0.030;
-		el.rotateZ(0.00);
-		el.userData.angle = 0.00;
-		el.userData.mouseOverTouchMode = 'clicky';
-		el.userData.hanchor = 1;
-		el.userData.vanchor = 1;
-		el.renderOrder = 1;
-		el.userData.renderOrder = 1;
-		el.userData.setOpacityInternal = function(v) {
-			if (me._image_1.material) me._image_1.material.opacity = v;
-			me._image_1.visible = (v>0 && me._image_1.userData.visible);
-		}
-		el.userData.isVisible = function() {
-			let vis = me._image_1.visible
-			let parentEl = me._image_1.parent;
-			while (vis && parentEl) {
-				if (!parentEl.visible) {
-					vis = false;
-					break;
-				}
-				parentEl = parentEl.parent;
-			}
-			return vis;
-		}
-		el.userData.setOpacity = function(v) {
-			me._image_1.userData.opacity = v;
-			v = v * me._image_1.userData.parentOpacity;
-			if (me._image_1.userData.setOpacityInternal) me._image_1.userData.setOpacityInternal(v);
-			for (let i = 0; i < me._image_1.children.length; i++) {
-				let child = me._image_1.children[i];
-				if (child.userData.setParentOpacity) {
-					child.userData.setParentOpacity(v);
-				}
-			};
-		}
-		el.userData.setParentOpacity = function(v) {
-			me._image_1.userData.parentOpacity = v;
-			v = v * me._image_1.userData.opacity
-			if (me._image_1.userData.setOpacityInternal) me._image_1.userData.setOpacityInternal(v);
-			for (let i = 0; i < me._image_1.children.length; i++) {
-				let child = me._image_1.children[i];
-				if (child.userData.setParentOpacity) {
-					child.userData.setParentOpacity(v);
-				}
-			};
-		}
-		el.visible = true;
-		el.userData.permeable = false;
-		el.userData.visible = true;
-		el.userData.opacity = 1.00;
-		el.userData.parentOpacity = 1.0;
-		el.userData.transitions = [];
-		me._image_1 = el;
-		loader = new THREE.TextureLoader();
-		texture = loader.load(basePath + 'images/image_1.png');
-		texture.colorSpace = player.getTextureColorSpace();
-		material = new THREE.MeshBasicMaterial( {map: texture, side: THREE.DoubleSide, transparent: true } );
-		material.name = 'Image 1_material';
-		el.userData.materialCurrent = material;
-		el.userData.createGeometry = function(brTopLeft, brTopRight, brBottomRight, brBottomLeft) {
-			let el = me._image_1;
-			skin.disposeGeometryAndMaterial(el);
-			skin.removeChildren(el, 'subElement');
-			let minDim = Math.min(el.userData.width, el.userData.height) / 2;
-			el.userData.borderRadiusInnerShape.topLeft = Math.min(brTopLeft, minDim);
-			el.userData.borderRadiusInnerShape.topRight = Math.min(brTopRight, minDim);
-			el.userData.borderRadiusInnerShape.bottomRight = Math.min(brBottomRight, minDim);
-			el.userData.borderRadiusInnerShape.bottomLeft = Math.min(brBottomLeft, minDim);
-		geometry = new THREE.PlaneGeometry(me._image_1.userData.width / 100.0, me._image_1.userData.height / 100.0, 5, 5 );
-		geometry.name = 'Image 1_geometry';
-		el.geometry = geometry;
-		el.material = el.userData.materialCurrent;
-		}
-		el.userData.createGeometry(0, 0, 0, 0);
-		el.userData.ggId="Image 1";
-		me._image_1.userData.ggIsActive=function() {
-			if ((this.parent) && (this.parent.ggIsActive)) {
-				return this.parent.ggIsActive();
-			}
-			return false;
-		}
-		el.ggElementNodeId=function() {
-			return me.ggNodeId;
-		}
-		me._image_1.userData.ggUpdatePosition=function (useTransition) {
-		}
-		me._ht_node_01.add(me._image_1);
-		me._ht_node_01.userData.setOpacity(1.00);
-		me.elementMouseOver['ht_node_01']=false;
-		me._image_1.userData.setOpacity(1.00);
-			me.__obj = me._ht_node_01;
-	me.__obj.userData.ggUse3d=true;
-	me.__obj.userData.gg3dDistance=500;
-			me.__obj.userData.hotspot = hotspot;
-			me.__obj.userData.fromSkin = true;
-	};
-	function SkinHotspotClass_ht_node_01(parentScope,hotspot) {
-		var me=this;
-		var flag=false;
-		var hs='';
-		me.parentScope=parentScope;
-		me.hotspot=hotspot;
-		var nodeId=String(hotspot.url);
-		nodeId=(nodeId.charAt(0)=='{')?nodeId.substr(1, nodeId.length - 2):''; // }
-		me.ggNodeId=nodeId;
-		me.ggUserdata=skin.player.getNodeUserdata(nodeId);
-		me.elementMouseDown={};
-		me.elementMouseOver={};
-		me.findElements=function(id,regex) {
-			return skin.findElements(id,regex);
-		}
-		el=me._ht_node_01=document.createElement('div');
-		el.ggId="ht_node_01";
-		el.ggParameter={ rx:0,ry:0,a:0,sx:1,sy:1,def:'' };
-		el.ggVisible=true;
-		el.className="ggskin ggskin_hotspot ";
-		el.ggType='hotspot';
-		el.userData=el;
-		hs ='';
-		hs+='height : 0px;';
-		hs+='left : 133px;';
-		hs+='position : absolute;';
-		hs+='top : 395px;';
-		hs+='visibility : inherit;';
-		hs+='width : 0px;';
-		hs+='pointer-events:auto;';
-		el.setAttribute('style',hs);
-		el.style.transformOrigin='50% 50%';
-		me._ht_node_01.ggIsActive=function() {
-			return player.getCurrentNode()==this.ggElementNodeId();
-		}
-		el.ggElementNodeId=function() {
-			if (me.hotspot.url!='' && me.hotspot.url.charAt(0)=='{') { // }
-				return me.hotspot.url.substr(1, me.hotspot.url.length - 2);
-			} else {
-				if ((this.parentNode) && (this.parentNode.ggElementNodeId)) {
-					return this.parentNode.ggElementNodeId();
-				} else {
-					return player.getCurrentNode();
-				}
-			}
-		}
-		me._ht_node_01.onclick=function (e) {
-			player.openNext(player._(me.hotspot.url),player._(me.hotspot.target));
-			player.triggerEvent('hsproxyclick', {'id': me.hotspot.id, 'url': me.hotspot.url});
-		}
-		me._ht_node_01.ondblclick=function (e) {
-			player.triggerEvent('hsproxydblclick', {'id': me.hotspot.id, 'url': me.hotspot.url});
-		}
-		me._ht_node_01.onmouseenter=function (e) {
-			player.setActiveHotspot(me.hotspot);
-			me.elementMouseOver['ht_node_01']=true;
-			player.triggerEvent('hsproxyover', {'id': me.hotspot.id, 'url': me.hotspot.url});
-		}
-		me._ht_node_01.onmouseleave=function (e) {
-			me.elementMouseOver['ht_node_01']=false;
-			player.triggerEvent('hsproxyout', {'id': me.hotspot.id, 'url': me.hotspot.url});
-			player.setActiveHotspot(null);
-		}
-		me._ht_node_01.ggUpdatePosition=function (useTransition) {
-		}
-		el=me._image_1=document.createElement('div');
-		els=me._image_1__img=document.createElement('img');
-		els.className='ggskin ggskin_image';
-		hs=basePath + 'images/image_1.jpg';
-		els.setAttribute('src',hs);
-		els.ggNormalSrc=hs;
-		hs ='';
-		hs += 'position: absolute;top: 0px;left: 0px;width: 100%;height: 100%;-webkit-user-drag:none;pointer-events:none;;';
-		els.setAttribute('style', hs);
-		els.className='ggskin ggskin_image';
-		els['ondragstart']=function() { return false; };
-		player.checkLoaded.push(els);
-		el.appendChild(els);
-		el.ggSubElement = els;
-		el.ggId="Image 1";
-		el.ggDx=267;
-		el.ggDy=-95;
-		el.ggParameter={ rx:0,ry:0,a:0,sx:1,sy:1,def:'' };
-		el.ggVisible=true;
-		el.className="ggskin ggskin_image ";
-		el.ggType='image';
-		el.userData=el;
-		hs ='';
-		hs+='height : 50px;';
-		hs+='left : calc(50% - ((50px + 0px) / 2) + 267px);';
-		hs+='position : absolute;';
-		hs+='top : calc(50% - ((50px + 0px) / 2) - 95px);';
-		hs+='visibility : inherit;';
-		hs+='width : 50px;';
-		hs+='pointer-events:auto;';
-		el.setAttribute('style',hs);
-		el.style.transformOrigin='50% 50%';
-		me._image_1.ggIsActive=function() {
-			if ((this.parentNode) && (this.parentNode.ggIsActive)) {
-				return this.parentNode.ggIsActive();
-			}
-			return false;
-		}
-		el.ggElementNodeId=function() {
-			return me.ggNodeId;
-		}
-		me._image_1.ggUpdatePosition=function (useTransition) {
-		}
-		me._ht_node_01.appendChild(me._image_1);
-		me.elementMouseOver['ht_node_01']=false;
-		me.ggUse3d=true;
-		me.gg3dDistance=500;
-			me.__div = me._ht_node_01;
-	};
 	function SkinHotspotClass_ht_node__3d(parentScope,hotspot) {
 		var me=this;
 		var flag=false;
@@ -13276,17 +12853,17 @@ me._marker_active.style.transform=hs; });
 		el.name = 'ht_node';
 		el.userData.x = -3.29;
 		el.userData.y = 0.8;
-		el.translateZ(0.030);
+		el.translateZ(0.120);
 		el.userData.zIndex = -10000;
 		el.userData.zIndexCurrent = -10000;
-		el.userData.z = 0.030;
+		el.userData.z = 0.120;
 		el.rotateZ(0.00);
 		el.userData.angle = 0.00;
 		el.userData.mouseOverTouchMode = 'sticky';
 		el.userData.hanchor = 0;
 		el.userData.vanchor = 0;
-		el.renderOrder = 1;
-		el.userData.renderOrder = 1;
+		el.renderOrder = 4;
+		el.userData.renderOrder = 4;
 		el.userData.isVisible = function() {
 			let vis = me._ht_node.visible
 			let parentEl = me._ht_node.parent;
@@ -18682,14 +18259,6 @@ this.__div.style.top = vs.height / 2 + "px";
 			}
 			hotspotTemplates['SkinHotspotClass_ht_node'].push(hsinst);
 		} else
-			if (hotspot.skinid=='ht_node_01') {
-			hotspot.skinid = 'ht_node_01';
-			hsinst = new SkinHotspotClass_ht_node_01(me, hotspot);
-			if (!hotspotTemplates.hasOwnProperty('SkinHotspotClass_ht_node_01')) {
-				hotspotTemplates['SkinHotspotClass_ht_node_01'] = [];
-			}
-			hotspotTemplates['SkinHotspotClass_ht_node_01'].push(hsinst);
-		} else
 		{
 			hotspot.skinid = 'ht_info';
 			hsinst = new SkinHotspotClass_ht_info(me, hotspot);
@@ -18715,14 +18284,6 @@ this.__div.style.top = vs.height / 2 + "px";
 				hotspotTemplates['SkinHotspotClass_ht_node__3d'] = [];
 			}
 			hotspotTemplates['SkinHotspotClass_ht_node__3d'].push(hsinst);
-		} else
-			if (hotspot.skinid=='ht_node_01') {
-			hotspot.skinid = 'ht_node_01';
-			hsinst = new SkinHotspotClass_ht_node_01__3d(me, hotspot);
-			if (!hotspotTemplates.hasOwnProperty('SkinHotspotClass_ht_node_01__3d')) {
-				hotspotTemplates['SkinHotspotClass_ht_node_01__3d'] = [];
-			}
-			hotspotTemplates['SkinHotspotClass_ht_node_01__3d'].push(hsinst);
 		} else
 		{
 			hotspot.skinid = 'ht_info';
